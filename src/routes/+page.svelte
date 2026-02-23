@@ -4,8 +4,7 @@
 	import TaskFormComponent from '$lib/components/TaskFormComponent.svelte';
 	import FilterTagsComponent from '$lib/components/FilterTagsComponent.svelte';
 	import DragAndDropComponent from '$lib/components/DragAndDropComponent.svelte';
-
-	let taskText: string = '';
+	import TaskListComponent from '$lib/components/TaskListComponent.svelte';
 	let placeholderDnD: string = 'Drag a task here that you want to focus extra on';
 </script>
 
@@ -16,7 +15,6 @@
 	</div>
 	<CardComponent>
 		<p class="my-3 py-3 font-bold text-accent-primary">Today I want to focus extra on</p>
-		<TaskCardComponent {taskText}></TaskCardComponent>
 		<DragAndDropComponent placeholder={placeholderDnD}></DragAndDropComponent>
 	</CardComponent>
 	<div class="my-4 border-t-2 border-border"></div>
@@ -25,7 +23,7 @@
 	<div class="my-7">
 		<FilterTagsComponent></FilterTagsComponent>
 	</div>
-	<TaskCardComponent {taskText}></TaskCardComponent>
+	<TaskListComponent></TaskListComponent>
 	<p class="mt-10 pb-8 text-center text-sm font-semibold text-text-muted">
 		Your tasks reset every day at midnight
 	</p>

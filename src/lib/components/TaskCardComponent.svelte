@@ -1,17 +1,22 @@
 <script lang="ts">
 	import CheckboxComponent from './CheckboxComponent.svelte';
-	let checked = false;
+	import { toggleTask } from '$lib/stores/taskStore';
+
 	export let taskText: string;
+	export let completed: boolean = false;
+	export let id: string;
 </script>
 
 <div
-	class="group cursor-pointer rounded-xl border border-border bg-bg-primary p-3 hover:border-border-hover
-  {checked ? 'opacity-60' : ''}"
+	class="group my-2 cursor-pointer rounded-xl border border-border bg-bg-primary p-3 hover:border-border-hover
+  {completed ? 'opacity-60' : ''}"
 >
 	<div class="flex justify-between">
-		<div>
-			<CheckboxComponent {checked} on:click={() => (checked = !checked)} />
-			<p>{taskText}</p>
+		<div class="flex">
+			<CheckboxComponent checked={completed} on:click={() => toggleTask(id)} />
+			<p class="pl-2 {completed ? '&& text-text-muted line-through' : 'text-text-primary'}">
+				{taskText}
+			</p>
 		</div>
 		<div>
 			<i
