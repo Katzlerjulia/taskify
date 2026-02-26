@@ -2,6 +2,6 @@
 	import './layout.css';
 </script>
 
-<div class="min-h-screen bg-bg-page">
+<div class="bg-bg-page">
 	<slot />
 </div>

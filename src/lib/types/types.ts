@@ -2,6 +2,6 @@ export type Task = {
 	id: string;
 	text: string;
 	completed: boolean;
-	isFocus: boolean;
+	isFocused: boolean;
 	createdAt: Date;
 };

@@ -3,14 +3,10 @@
 @theme {
 	--color-bg-primary: #ffffff;
 	--color-bg-page: #f7f7f7;
-	--color-bg-accent: #fff0f0;
-	--color-bg-success: #e6f7f5;
-	--color-bg-warning: #fff0eb;
 
 	--color-accent-primary: #ff5a5f;
 	--color-accent-success: #00a699;
 	--color-accent-warning: #fc642d;
-	--color-accent-info: #008489;
 
 	--color-text-primary: #222222;
 	--color-text-secondary: #484848;

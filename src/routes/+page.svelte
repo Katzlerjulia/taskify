@@ -1,30 +1,35 @@
 <script lang="ts">
 	import CardComponent from '$lib/components/CardComponent.svelte';
-	import TaskCardComponent from '$lib/components/TaskCardComponent.svelte';
 	import TaskFormComponent from '$lib/components/TaskFormComponent.svelte';
-	import FilterTagsComponent from '$lib/components/FilterTagsComponent.svelte';
-	import DragAndDropComponent from '$lib/components/DragAndDropComponent.svelte';
 	import TaskListComponent from '$lib/components/TaskListComponent.svelte';
-	let placeholderDnD: string = 'Drag a task here that you want to focus extra on';
+	import FocusedTaskListComponent from '$lib/components/FocusedTaskListComponent.svelte';
 </script>
 
-<div class="mx-auto max-w-2xl px-6">
-	<div class="flex justify-between py-6">
-		<h1 class="text-3xl font-bold text-accent-primary">Taskify</h1>
-		<p class="text-text-muted">February 23, 2026</p>
-	</div>
-	<CardComponent>
-		<p class="my-3 py-3 font-bold text-accent-primary">Today I want to focus extra on</p>
-		<DragAndDropComponent placeholder={placeholderDnD}></DragAndDropComponent>
-	</CardComponent>
-	<div class="my-4 border-t-2 border-border"></div>
+<div class="m-auto flex min-h-screen max-w-2xl flex-col justify-between px-6">
+	<div>
+		<div class="flex items-end justify-between py-6">
+			<h1 class="rounded-lg bg-bg-primary p-2 text-3xl font-bold text-accent-primary">
+				todays<span class="italic"> todos.</span>
+			</h1>
+			<p class="hidden text-text-muted md:block">
+				{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+			</p>
+		</div>
+		<CardComponent>
+			<p class="my-3 py-3 font-bold text-accent-primary">Today I want to focus extra on</p>
+			<FocusedTaskListComponent></FocusedTaskListComponent>
+		</CardComponent>
+		<div class="my-4 border-t-2 border-border"></div>
 
-	<TaskFormComponent></TaskFormComponent>
-	<div class="my-7">
-		<FilterTagsComponent></FilterTagsComponent>
+		<TaskFormComponent></TaskFormComponent>
+		<TaskListComponent></TaskListComponent>
 	</div>
-	<TaskListComponent></TaskListComponent>
-	<p class="mt-10 pb-8 text-center text-sm font-semibold text-text-muted">
-		Your tasks reset every day at midnight
-	</p>
+	<div class="text-center">
+		<p class="text-sm text-text-muted md:hidden">
+			{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+		</p>
+		<p class="mt-1 pb-8 text-sm font-semibold text-text-muted">
+			Your tasks reset every day at midnight
+		</p>
+	</div>
 </div>
